@@ -1,6 +1,6 @@
 {
   "name": "syncpulse",
-  "version": "2.2.0",
+  "version": "1.0.0",
   "private": true,
   "description": "SyncPulse 同频 — 多人同步观影（MV3 扩展 + Node.js WebSocket 房间服务）",
   "scripts": {

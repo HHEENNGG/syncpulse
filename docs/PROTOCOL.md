@@ -61,7 +61,7 @@ client                                   server
 ### 3.1 `HELLO`
 
 ```json
-{ "type": "HELLO", "v": 3, "client": "syncpulse-ext/2.2.0", "name": "小明" }
+{ "type": "HELLO", "v": 3, "client": "syncpulse-ext/1.0.0", "name": "小明" }
 ```
 
 - `v`：客户端支持的最高协议版本（整数）。服务端不支持时返回 `ERROR{code:"UNSUPPORTED_VERSION", supported:[3]}` 并关闭（1002）。

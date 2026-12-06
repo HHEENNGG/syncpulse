@@ -18,7 +18,7 @@ function createHttpServer(options) {
   const logger = options.logger || null;
   const metrics = options.metrics;
   const startedAt = Date.now();
-  const version = options.version || '2.2.0';
+  const version = options.version || '1.0.0';
   const isReady = typeof options.isReady === 'function' ? options.isReady : () => true;
 
   function log(level, message, fields) {

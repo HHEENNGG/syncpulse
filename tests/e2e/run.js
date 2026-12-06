@@ -303,7 +303,7 @@ async function protocolSuite(url) {
   await step('协议', '未认证发送运行时消息 → ERROR NOT_JOINED', async () => {
     const rogue = new Client(url, 'rogue');
     await rogue.connect();
-    rogue.send({ type: 'HELLO', v: 3, client: 'syncpulse-e2e/2.2.0', name: 'rogue' });
+    rogue.send({ type: 'HELLO', v: 3, client: 'syncpulse-e2e/1.0.0', name: 'rogue' });
     await rogue.nextType('HELLO_OK');
     rogue.action('play', 1, { clientSeq: 1 });
     const err = await rogue.next((m) => m.type === 'ERROR', 'ERROR');
@@ -315,7 +315,7 @@ async function protocolSuite(url) {
   await step('协议', '非法房间号 → ERROR BAD_ROOM_ID（fatal=false，不断连）', async () => {
     const client = new Client(url, 'badroom');
     await client.connect();
-    client.send({ type: 'HELLO', v: 3, client: 'syncpulse-e2e/2.2.0', name: 'badroom' });
+    client.send({ type: 'HELLO', v: 3, client: 'syncpulse-e2e/1.0.0', name: 'badroom' });
     await client.nextType('HELLO_OK');
     client.send({ type: 'AUTH_REQUEST', roomId: 'bad room!' });
     const err = await client.next((m) => m.type === 'ERROR', 'ERROR');
@@ -387,7 +387,7 @@ async function protocolSuite(url) {
   await step('协议', '超大消息 → ERROR PAYLOAD_TOO_LARGE 并关闭', async () => {
     const client = new Client(url, 'big');
     await client.connect();
-    client.send({ type: 'HELLO', v: 3, client: 'syncpulse-e2e/2.2.0', name: 'big' });
+    client.send({ type: 'HELLO', v: 3, client: 'syncpulse-e2e/1.0.0', name: 'big' });
     const helloOk = await client.nextType('HELLO_OK');
     const limit = Number(helloOk.maxMessageBytes) || 16384;
     client.sendRaw(JSON.stringify({ type: 'ACTION', op: 'play', videoTime: 1, pad: 'x'.repeat(limit + 2048) }));

@@ -13,7 +13,7 @@
   'use strict';
 
   var PROTOCOL_VERSION = 3;
-  var CLIENT_ID = 'syncpulse-ext/2.2.0';
+  var CLIENT_ID = 'syncpulse-ext/1.0.0';
 
   var MAX_NAME_LEN = 24;
   var MAX_URL_LEN = 2048;

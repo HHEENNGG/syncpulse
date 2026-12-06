@@ -175,7 +175,7 @@ class Client {
 
   /** HELLO → AUTH_REQUEST → CHALLENGE → AUTH → JOINED（或 ticket 重连）。 */
   async handshake(roomId, passcode, options = {}) {
-    this.send({ type: 'HELLO', v: 3, client: 'syncpulse-e2e/2.2.0', name: this.name });
+    this.send({ type: 'HELLO', v: 3, client: 'syncpulse-e2e/1.0.0', name: this.name });
     const helloOk = await this.nextType('HELLO_OK');
     this.helloOk = helloOk;
 
