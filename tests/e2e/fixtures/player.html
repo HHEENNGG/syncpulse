@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>SyncPulse E2E 播放器</title>
+  <style>
+    body { margin: 0; padding: 12px; background: #111; color: #eee; font-family: system-ui, sans-serif; }
+    h1 { font-size: 16px; margin: 0 0 8px; }
+    #main { display: block; width: 640px; height: 360px; background: #000; }
+    #alt { display: block; width: 160px; height: 90px; background: #222; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <h1 id="heading">SyncPulse E2E</h1>
+  <video id="main" src="/media.wav" muted loop playsinline preload="auto"></video>
+  <video id="alt" src="/media.wav" muted loop playsinline preload="auto"></video>
+  <script src="/player.js"></script>
+</body>
+</html>

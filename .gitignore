@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Runtime data & logs
+server/data/
+*.log
+
+# Secrets & local config (never commit private keys / real env)
+.env
+*.pem
+
+# Build artifacts & release packages
+*.crx
+*.zip
+
+# Stray preview artifacts
+toast-preview.png
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/

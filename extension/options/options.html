@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SyncPulse 同频 · 选项</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <main class="page">
+    <header class="hdr">
+      <img src="../icons/icon48.png" alt="" width="40" height="40" />
+      <div>
+        <h1>SyncPulse 同频 · 选项</h1>
+        <p>同步行为、房间 HUD 与同步容差设置</p>
+      </div>
+    </header>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+    <form id="form" novalidate>
+      <section class="card">
+        <h2>房间 HUD</h2>
+        <label class="check">
+          <input type="checkbox" id="hudEnabled" />
+          <span>在绑定页面显示房间 HUD（成员、延迟、缓冲状态）</span>
+        </label>
+        <fieldset class="pos">
+          <legend>HUD 位置</legend>
+          <label class="radio"><input type="radio" name="hudPosition" value="top-right" /> <span>右上</span></label>
+          <label class="radio"><input type="radio" name="hudPosition" value="top-left" /> <span>左上</span></label>
+          <label class="radio"><input type="radio" name="hudPosition" value="bottom-right" /> <span>右下</span></label>
+          <label class="radio"><input type="radio" name="hudPosition" value="bottom-left" /> <span>左下</span></label>
+        </fieldset>
+        <label class="check">
+          <input type="checkbox" id="actionToast" />
+          <span>有人操作时，在画面中央浮现操作提示（操作者 + 动作）</span>
+        </label>
+      </section>
+
+      <section class="card">
+        <h2>同步行为</h2>
+        <label class="check">
+          <input type="checkbox" id="autoFollowRoomUrl" />
+          <span>房间视频地址与当前页面不一致时自动跳转</span>
+        </label>
+        <label class="check">
+          <input type="checkbox" id="autoOpenOnJoin" />
+          <span>有新成员加入时，自动在新标签页打开房间视频链接</span>
+        </label>
+        <label class="check">
+          <input type="checkbox" id="suppressDuringAds" />
+          <span>广告播放期间不上报我的动作，并让房间等待我</span>
+        </label>
+        <label class="check">
+          <input type="checkbox" id="notifications" />
+          <span>成员加入或离开时发送系统通知</span>
+        </label>
+
+        <div class="field">
+          <label for="syncIntervalMs">纠偏检查间隔：<output id="syncIntervalOut">1000</output> ms</label>
+          <input type="range" id="syncIntervalMs" min="1000" max="5000" step="100" value="1000" />
+          <p class="hint">间隔越短同步越紧，但会增加页面开销；建议 1000–2000 ms。</p>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>同步容差</h2>
+        <p class="hint">
+          差值 = 房间期望位置 − 本地位置（秒）。小于「忽略」不做处理；达到「微调」时改为跳转；
+          达到「硬跳转」时同时重置倍速。
+        </p>
+        <div class="grid">
+          <div class="field">
+            <label for="tolNone">忽略阈值 none（0.02–0.5）</label>
+            <input type="number" id="tolNone" min="0.02" max="0.5" step="0.01" value="0.08" />
+          </div>
+          <div class="field">
+            <label for="tolNudge">微调上限 nudge（0.1–2）</label>
+            <input type="number" id="tolNudge" min="0.1" max="2" step="0.01" value="0.35" />
+          </div>
+          <div class="field">
+            <label for="tolSeek">硬跳转阈值 seek（0.5–10）</label>
+            <input type="number" id="tolSeek" min="0.5" max="10" step="0.1" value="1.2" />
+          </div>
+          <div class="field">
+            <label for="tolMaxNudge">最大倍速偏移 maxNudge（0.01–0.2）</label>
+            <input type="number" id="tolMaxNudge" min="0.01" max="0.2" step="0.01" value="0.05" />
+          </div>
+        </div>
+        <p id="tolError" class="hint err" hidden></p>
+      </section>
+
+      <section class="card">
+        <h2>设置数据</h2>
+        <div class="row-actions">
+          <button type="button" id="exportBtn" class="secondary">导出为 JSON</button>
+          <button type="button" id="resetBtn" class="secondary">还原默认</button>
+        </div>
+        <textarea id="exportArea" rows="8" readonly hidden aria-label="导出的设置 JSON"></textarea>
+      </section>
+
+      <section class="card">
+        <h2>关于与安全</h2>
+        <dl class="kv">
+          <div><dt>扩展版本</dt><dd id="versionText">—</dd></div>
+          <div><dt>协议版本</dt><dd>v3（挑战-响应认证 + 房间状态锚点）</dd></div>
+        </dl>
+      </section>
+
+      <div class="save-bar">
+        <button type="submit" id="saveBtn" class="primary">保存设置</button>
+        <span id="saveHint" class="hint"></span>
+      </div>
+    </form>
+  </main>
+  <script src="options.js"></script>
+</body>
+</html>

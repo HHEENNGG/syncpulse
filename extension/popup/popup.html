@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SyncPulse 同频</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="hdr">
+      <img class="logo" src="../icons/icon48.png" alt="" width="34" height="34" />
+      <div class="hdr-text">
+        <h1>SyncPulse 同频</h1>
+        <p id="statusText" aria-live="polite">未连接</p>
+      </div>
+      <span id="badge" class="badge badge-idle">离线</span>
+    </header>
+
+    <div id="errorBox" class="alert" role="alert" hidden>
+      <span id="errorText"></span>
+      <button id="errorClose" type="button" class="link">关闭</button>
+    </div>
+
+    <section id="roomPanel" class="panel" hidden>
+      <h2>房间</h2>
+      <dl class="kv">
+        <div><dt>房间号</dt><dd id="roomIdText">—</dd></div>
+        <div><dt>成员</dt><dd id="peerCount">—</dd></div>
+        <div><dt>延迟</dt><dd id="rttText">—</dd></div>
+        <div><dt>播放</dt><dd id="playState">—</dd></div>
+        <div><dt>媒体</dt><dd id="roomUrl" class="trunc">—</dd></div>
+      </dl>
+      <ul id="peerList" class="peers" aria-label="成员列表"></ul>
+      <div class="row-actions">
+        <button id="openVideoBtn" type="button" class="secondary">打开播放页</button>
+        <button id="copyInviteBtn" type="button" class="secondary">复制邀请</button>
+        <button id="disconnectBtn" type="button" class="danger">退出房间</button>
+      </div>
+    </section>
+
+    <section id="formPanel" class="panel">
+      <h2>连接</h2>
+      <label for="serverUrl">服务端地址</label>
+      <input id="serverUrl" type="text" inputmode="url" spellcheck="false" autocomplete="off"
+             placeholder="wss://sync.example.com" />
+      <p id="serverHint" class="hint"></p>
+
+      <label for="roomId">房间号</label>
+      <div class="row">
+        <input id="roomId" type="text" spellcheck="false" autocomplete="off"
+               placeholder="3–40 位字母、数字、- 或 _" />
+        <button id="genBtn" type="button" class="secondary">随机</button>
+      </div>
+      <p id="roomHint" class="hint"></p>
+
+      <label for="passcode">房间密码（可选）</label>
+      <div class="row">
+        <input id="passcode" type="password" autocomplete="off" placeholder="留空表示无密码" />
+        <button id="togglePassBtn" type="button" class="secondary" aria-label="显示或隐藏密码">显示</button>
+      </div>
+
+      <label for="peerName">我的昵称</label>
+      <input id="peerName" type="text" maxlength="24" autocomplete="off" placeholder="例如：小明" />
+
+      <button id="clipboardBtn" type="button" class="secondary wide">📋 从剪贴板识别加入</button>
+
+      <div class="row-actions">
+        <button id="pingBtn" type="button" class="secondary">测试连接</button>
+        <button id="connectBtn" type="button" class="primary">加入</button>
+      </div>
+      <p id="pingResult" class="hint" aria-live="polite"></p>
+    </section>
+
+    <section id="videoPanel" class="panel">
+      <h2>播放器</h2>
+      <label class="tabpick">同步标签页
+        <select id="tabSelect" aria-label="选择要同步的标签页"></select>
+      </label>
+      <p id="bindWarn" class="hint warn" hidden></p>
+      <ul id="videoList" class="videos" aria-label="页面中的视频"></ul>
+      <p id="videoHint" class="hint">加入房间并绑定页面后，可在这里指定要同步的播放器。</p>
+    </section>
+
+    <section id="quickPanel" class="panel">
+      <h2>快捷设置</h2>
+      <label class="check"><input type="checkbox" id="setHud" /> <span>显示房间 HUD</span></label>
+      <label class="check"><input type="checkbox" id="setFollow" /> <span>自动跳转到房间视频</span></label>
+      <label class="check"><input type="checkbox" id="setNotify" /> <span>成员进出通知</span></label>
+    </section>
+
+    <section id="logPanel" class="panel">
+      <h2 class="loghead">运行日志 <button id="logClearBtn" type="button" class="link">清空</button></h2>
+      <pre id="logBox" class="logbox" aria-live="off"></pre>
+    </section>
+
+    <footer class="ftr">
+      <span id="boundTabText" class="hint trunc">未绑定页面</span>
+      <button id="bindTabBtn" type="button" class="link" title="把当前标签页设为同步页">绑定当前页</button>
+      <button id="optionsBtn" type="button" class="link">选项</button>
+    </footer>
+  </div>
+  <script src="../lib/invite.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

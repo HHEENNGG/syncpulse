@@ -1,0 +1,8 @@
+# Docker 构建上下文为项目根目录（syncpulse/），此文件须放在根目录生效。
+**/node_modules
+**/.git
+**/.env
+**/data
+**/*.log
+tests/e2e/tmp*
+**/.DS_Store
